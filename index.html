@@ -252,6 +252,28 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  #kopibot .kb-feed{min-height:0}
  #kopibot .kb-form{padding:6px 10px}
 }
+#kopibot .kb-bubble{position:absolute;bottom:calc(100% + 13px);right:0;display:flex;align-items:center;background:#f2f8ff;color:#081d36;border-radius:16px 16px 4px 16px;box-shadow:0 6px 26px #0006;white-space:nowrap;animation:kbInvite .45s ease-out both}
+#kopibot .kb-bubble:after{content:'';position:absolute;bottom:-7px;right:20px;border:8px solid transparent;border-top-color:#f2f8ff;border-bottom:0}
+#kopibot .kb-bubble[hidden]{display:none}
+#kopibot .kb-bubble button{background:none;color:inherit;border:none;font:inherit;font-weight:750;font-size:14px;padding:11px 4px 11px 15px;cursor:pointer}
+#kopibot .kb-bubble button+button{color:#365471;font-size:18px;padding:8px 11px}
+#kopibot .kb-bubble button:focus-visible{outline:2px solid #2154a0;outline-offset:-4px;border-radius:14px}
+#kopibot .kb-wave{display:inline-block;animation:kbWave 1.8s .4s 2;transform-origin:80% 85%}
+#kopibot .kb-typing{display:flex;gap:5px;padding:6px 0}
+#kopibot .kb-typing i{width:6px;height:6px;border-radius:50%;background:#8ed0ff;animation:kbDot .72s ease-in-out infinite alternate}
+#kopibot .kb-typing i:nth-child(2){animation-delay:.12s}
+#kopibot .kb-typing i:last-child{animation-delay:.24s}
+#kopibot .kb-panel{height:min(550px,calc(100dvh - 112px))}
+#kopibot .kb-quick button{white-space:nowrap}
+#kopibot .kb-message p{font-size:14px}
+#kopibot .kb-link{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#kopibot .kb-head{flex:none}
+#kopibot .kb-reset{font-size:20px}
+@keyframes kbInvite{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes kbWave{10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-8deg)}55%{transform:none}}
+@keyframes kbDot{0%,60%{transform:none;opacity:.5}100%{transform:translateY(-5px);opacity:1}}
+@media(max-height:550px){#kopibot .kb-panel{height:calc(100dvh - 32px - env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){#kopibot .kb-wave,#kopibot .kb-bubble,#kopibot .kb-typing i{animation:none}}
 @media(prefers-reduced-motion:reduce){#kopibot .kb-eyes{animation:none}#kopibot .kb-panel{animation:none}}
 </style></head>
 <body id="overview"><div class="sky"></div><canvas id="network-sky" aria-hidden="true"></canvas>
@@ -314,10 +336,12 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </div></section></main><footer><span>Michael Kopano Matthews · Pretoria</span><span>Illustrative routes · Geography by Natural Earth</span><a href="#overview">Back to top</a></footer>
 
 <div id="kopibot" aria-label="KopiBot portfolio guide">
+  <div class="kb-bubble"><button type="button" aria-controls="kbPanel"><span class="kb-wave" aria-hidden="true">👋</span> Need help?</button><button type="button" aria-label="Dismiss help bubble">×</button></div>
   <section class="kb-panel" id="kbPanel" role="dialog" aria-labelledby="kbTitle" aria-modal="false" hidden>
     <div class="kb-head">
       <span class="kb-face" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5V2m-3 0h6" stroke="#ffce50" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="2" r="2" fill="#ffce50"/><rect x="5" y="9" width="30" height="25" rx="9" fill="#d9efff" stroke="#66bcff" stroke-width="1.5"/><path d="M5 17H2m36 0h-3" stroke="#ffce50" stroke-width="2" stroke-linecap="round"/><g class="kb-eyes" fill="#102b49"><ellipse cx="14" cy="20" rx="2.4" ry="3.2"/><ellipse cx="26" cy="20" rx="2.4" ry="3.2"/></g><path d="M15 27q5 4 10 0" stroke="#102b49" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="26" r="1.5" fill="#ffce50"/><circle cx="31.5" cy="26" r="1.5" fill="#ffce50"/></svg></span>
       <div class="kb-head-copy"><strong id="kbTitle">KopiBot</strong><span>Portfolio guide · ready to help</span></div>
+      <button class="kb-close kb-reset" type="button" title="New chat" aria-label="New chat">↻</button>
       <button class="kb-close" id="kbClose" type="button" aria-label="Close KopiBot">×</button>
     </div>
     <div class="kb-feed" id="kbFeed" role="log" aria-live="polite" aria-relevant="additions">
@@ -842,7 +866,7 @@ reset();
  const panel=root.querySelector('#kbPanel'),toggle=root.querySelector('#kbToggle'),close=root.querySelector('#kbClose'),feed=root.querySelector('#kbFeed'),form=root.querySelector('#kbForm'),input=root.querySelector('#kbInput');
  const linkedin='https://www.linkedin.com/in/kopano-michael-5a77912a9/';
  const github='https://github.com/KayX-ops';
- function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close KopiBot portfolio guide');if(matchMedia('(pointer:coarse)').matches)close.focus({preventScroll:true});else input.focus({preventScroll:true});}
+ function open(){bubble.hidden=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close KopiBot portfolio guide');if(matchMedia('(pointer:coarse)').matches)close.focus({preventScroll:true});else input.focus({preventScroll:true});}
  function shut(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open KopiBot portfolio guide');toggle.focus({preventScroll:true});}
  function message(text,who,link,label){
   const item=document.createElement('div');item.className='kb-message '+who;
@@ -851,7 +875,7 @@ reset();
   if(link){const a=document.createElement('a');a.className='kb-link';a.href=link;a.textContent=label||'Explore ↗';if(/^https?:/.test(link)){a.target='_blank';a.rel='noopener noreferrer';}item.appendChild(a);}
   feed.appendChild(item);feed.scrollTop=feed.scrollHeight;
  }
- function answer(q){
+ function basicAnswer(q){
   const s=q.toLowerCase();
   if(/\b(mzansi metro connect|metro connect)\b/.test(s))return {text:'Explore the simulated network linking Pretoria, Johannesburg and Cape Town in Mzansi Metro Connect.',link:'#featured',label:'Find the case study ↓'};
   if(/\b(failover|outage|branch recovery|live demo)\b/.test(s))return {text:'Disconnect the primary WAN in the branch demo and watch the till switch to its backup connection.',link:'#flagship',label:'Try the branch demo ↓'};
@@ -865,18 +889,94 @@ reset();
   if(/\b(projects?|portfolio|demos?|work|build|built|show me)\b/.test(s))return {text:'A good place to start is the featured work: branch recovery, network monitoring and the Mzansi Metro Connect troubleshooting case. You can open the demos and inspect the supporting project evidence.',link:'#featured',label:'See featured projects ↓'};
   return {text:'I can help you explore the featured projects, networking labs, software work, technical skills, Michael’s background or contact details. Try one of the quick topics below, or ask me in a different way.'};
  }
+ const quick=root.querySelector('.kb-quick'),welcome=feed.firstElementChild.cloneNode(true);
+ const bubble=root.querySelector('.kb-bubble'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const cards=[...document.querySelectorAll('#featured .picks article')];
+ const names=['Branch recovery','NOC alerts','Metro Connect','CloudOps'];
+ const choices=['What broke?','Show code','Next project'];
+ const details=[
+ 'The router answered pings, but orders failed. The controller checked the backup connection before moving till traffic. In the recorded lab run, service returned in 3.869 seconds.',
+ 'Michael paused a monitored device, then restored it. The 44 seconds come from the opening and closing timestamps in the Zabbix event log.',
+ 'The server name resolved to the wrong machine. Michael corrected the DNS record and confirmed that the Cape Town user could download the file in Packet Tracer.',
+ 'The request reached its destination, but the reply had no route back. Remove and restore the return route in the simulation to follow both directions.'
+ ];
+ let topic=-1,timer,active=null;
+ function suggest(items){
+  quick.replaceChildren(...items.map(q=>{
+   const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);return b;
+  }));
+  quick.scrollLeft=0;
+ }
+ function project(i,detail=false,source=false){
+  topic=i;
+  const card=cards[i],a=card.querySelectorAll('a')[source?1:0];
+  suggest(source?['What broke?','Try demo','Next project']:choices);
+  return {text:source?'Here’s the GitHub project for '+names[i]+'.':detail?details[i]:names[i]+' — '+card.querySelector('h3').textContent+' '+card.querySelector('p').textContent,link:a.getAttribute('href'),label:a.textContent};
+ }
+ function answer(q){
+  const s=q.toLowerCase();
+  const match=[/branch|outage|failover|till|\bwan\b|live demo/,/\bnoc\b|zabbix|monitoring|alerts?/,/metro|cape town|dns|ftp/,/cloud\s?ops|return route/].findIndex(re=>re.test(s));
+  const source=/\b(repo|source|github|code)\b/.test(s);
+  const detail=/\b(how|why|broke|fix|fixed|details?|explain|more|verify|verified|happened)\b/.test(s);
+  if(match>=0)return project(match,detail,source);
+  if(topic>=0){
+   if(source)return project(topic,false,true);
+   if(/\b(next|another)\b/.test(s))return project((topic+1)%cards.length);
+   if(/^(try demo|demo|open it|show me|replay)[.!?]*$/.test(s))return project(topic);
+   if(detail&&!/\b(contact|connect|hire|skills|projects|software|networking|education)\b/.test(s))return project(topic,true);
+  }
+  topic=-1;
+  if(/\b(projects?|demos?|work|portfolio)\b/.test(s)&&!source&&!/software|network|contact/.test(s)){
+   suggest(names);return {text:'Pick a case below. I can explain what failed, show the fix or take you straight to the code.',link:'#featured',label:'Explore featured projects ↓'};
+  }
+  if(/\b(networking|network|routing|cisco|packet tracer|vlan|ospf)\b/.test(s))suggest(names.slice(0,3));
+  else if(/software|c#|react|programming/.test(s))suggest(['CloudOps','GitHub','Skills']);
+  else suggest(['Projects','Skills','About Michael','Contact']);
+  if(/\b(ccna|certified|certifications?)\b/.test(s))return {text:'Michael is preparing for the Cisco CCNA. His portfolio includes Packet Tracer troubleshooting and network recovery demos.',link:'#about',label:'See background ↓'};
+  if(/\b(education|studied|university|qualification|diploma|degree|graduate)\b/.test(s))return {text:'Michael completed his NQF 6 Diploma in ICT (Applications Development) at Sol Plaatje University in 2026.',link:'#about',label:'About Michael ↓'};
+  if(/\b(roles?|available|availability|jobs?|recruiter)\b/.test(s))return {text:'Michael is open to junior networking, NOC, network support and software development roles. You can reach him on LinkedIn.',link:linkedin,label:'Message Michael ↗'};
+  if(/^(hi|hello|hey|aweh|help|what can you do)[!?. ]*$/.test(s))return {text:'Hey! 👋 I can walk you through a network outage, find a software project or help you contact Michael. Where should we start?'};
+  if(/^(thanks|thank you|cheers)[!?. ]*$/.test(s))return {text:'You’re welcome! I’m here if you want to explore another project.'};
+  return basicAnswer(q);
+ }
+ function finish(){
+  clearTimeout(timer);
+  if(active){const r=active;active=null;r.item.remove();message(r.text,'bot',r.link,r.label);}
+ }
  function ask(q){
   const clean=q.trim();if(!clean)return;
-  message(clean,'user');input.value='';
+  finish();message(clean,'user');input.value='';
   const result=answer(clean);
-  window.setTimeout(()=>message(result.text,'bot',result.link,result.label),180);
+  if(motion.matches){message(result.text,'bot',result.link,result.label);return;}
+  const item=document.createElement('div');
+  item.className='kb-message bot';
+  item.innerHTML='<span class="kb-by">KopiBot</span><div class="kb-typing" aria-label="Typing"><i></i><i></i><i></i></div>';
+  feed.append(item);feed.scrollTop=feed.scrollHeight;
+  active={...result,item};
+  timer=setTimeout(()=>{
+   const line=document.createElement('p');line.setAttribute('aria-hidden','true');item.lastElementChild.replaceWith(line);
+   const words=result.text.split(' ');let n=0;
+   function step(){
+    const follow=feed.scrollHeight-feed.scrollTop-feed.clientHeight<45;
+    line.textContent=words.slice(0,n+=2).join(' ');
+    if(follow)feed.scrollTop=feed.scrollHeight;
+    if(n>=words.length)finish();else timer=setTimeout(step,46);
+   }
+   step();
+  },420);
  }
+ bubble.firstElementChild.onclick=open;
+ bubble.lastElementChild.onclick=()=>{bubble.hidden=true;toggle.focus({preventScroll:true});};
+ root.querySelector('.kb-reset').onclick=()=>{
+  clearTimeout(timer);active=null;topic=-1;input.value='';
+  feed.replaceChildren(welcome.cloneNode(true));suggest(['Projects','Networking','Software','Skills','Contact']);open();
+ };
  toggle.addEventListener('click',()=>panel.hidden?open():shut());
  close.addEventListener('click',shut);
  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
  root.querySelectorAll('[data-kb-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.kbQuestion)));
  panel.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)shut();});
- document.addEventListener('click',e=>{if(!panel.hidden&&!root.contains(e.target))shut();});
+ document.addEventListener('click',e=>{if(!panel.hidden&&!e.composedPath().includes(root))shut();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)shut();});
 })();
 </script>
