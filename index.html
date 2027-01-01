@@ -328,6 +328,37 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(max-height:550px){#kopibot .kb-panel{height:calc(100dvh - 32px - env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){#kopibot .kb-wave,#kopibot .kb-bubble,#kopibot .kb-typing i{animation:none}}
 @media(prefers-reduced-motion:reduce){#kopibot .kb-eyes{animation:none}#kopibot .kb-panel{animation:none}}
+</style><style>
+.mk-tools{pointer-events:auto;position:relative;z-index:2;display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-size:15px;font-weight:700}
+.mk-tools>:first-child,.mk-start{display:inline-block;color:#ffda77;border:1px solid #bc9749;background:#201f20;border-radius:9px;padding:10px 14px;font-weight:bold}
+.mk-tools small{font-size:11px;color:#9fd6ff}
+.mk-tools a,.mk-box a{color:#b9deff;text-decoration:underline;text-underline-offset:4px}
+.mk-tools>:first-child:hover,.mk-start:hover{background:#ffce50;color:#07172c}
+.mk-tools>:first-child:hover small{color:inherit}
+.mk-start{margin:0 0 18px;font-size:14px}
+.mk-box{width:min(590px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;color:#e8f4ff;background:#081a31;border:1px solid #456788;border-radius:18px;padding:clamp(18px,4vw,32px);font-size:15px}
+.mk-box::backdrop{background:#020913dc}
+html:has(.mk-box[open]){overflow:hidden}
+.mk-box form{float:right}
+.mk-box form button{font-size:24px;line-height:36px;width:38px;border:1px solid #416284;border-radius:50%}
+.mk-box>small{font-weight:700;letter-spacing:.08em;color:#ffce50}
+.mk-box h2{font-size:clamp(23px,4vw,30px);margin:12px 0;line-height:1.15;letter-spacing:-.03em}
+.mk-box p{color:#cadbef;margin:12px 0}
+.mk-cases{display:grid;gap:7px}
+.mk-cases>*{padding:11px 14px;border-radius:8px;background:#112d49;text-align:left;color:#eaf5ff;border:1px solid #31577d}
+.mk-cases a{text-decoration:none}
+.mk-cases strong{color:#ffda77}
+.mk-cases a:hover,.mk-cases button:enabled:hover{border-color:#ffda77;color:white}
+.mk-cases button:disabled{cursor:default;color:#aec3da}
+.mk-box :focus-visible,.mk-tools :focus-visible,.mk-start:focus-visible{outline:2px solid #ffda77;outline-offset:3px}
+#fault-next[hidden]{display:none}
+@media(max-width:520px) and (max-height:550px){
+ #kopibot .kb-bubble{bottom:3px;right:calc(100% + 9px);border-radius:14px}
+ #kopibot .kb-bubble:after{right:-13px;top:14px;border:7px solid transparent;border-left-color:#f2f8ff}
+ #kopibot .kb-bubble button{padding:9px 3px 9px 8px;font-size:13px}
+ #kopibot .kb-bubble button+button{padding:7px 9px;font-size:17px}
+ .intro .mk-tools{gap:7px;font-size:14px}
+}
 </style></head>
 <body id="overview"><div class="sky"></div><canvas id="network-sky" aria-hidden="true"></canvas>
 <header><nav><a class="brand" href="#overview" aria-label="Michael Matthews home"><svg viewBox="0 0 62 36" fill="none" stroke="#ffce50" stroke-width="5"><path d="M3 33V5L16 20 29 5V33M39 3V33M58 3 41 18 59 33"/></svg><span>KAYX-OPS</span></a><div><a href="#flagship">▶ Demo</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a></div><a class="gh" href="https://github.com/KayX-ops"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 2l-4 20"/></svg>GitHub</a></nav></header>
@@ -335,6 +366,10 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <div class="intro"><div class="eyebrow"><svg width="16" height="19" viewBox="0 0 16 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M8 19Q-5 5 8 1Q21 5 8 19Z"/><circle cx="8" cy="7" r="2.4"/></svg>Pretoria, South Africa</div>
 <div class="cli" aria-label="Cisco IOS command example: show ip ospf neighbor"><span aria-hidden="true"><b>PTA-R1# </b><span id="typedLine">show ip ospf neighbor</span><i></i></span></div><h1>Michael Kopano <span>Matthews</span></h1>
 <p class="role">Network engineering <b>+</b> <span>Software development</span></p>
+<div class="mk-tools">
+<button type="button" data-open="brief" aria-haspopup="dialog">30-second overview <span aria-hidden="true">↗</span></button>
+<a href="Michael_Kopano_Matthews_CV.pdf" download>Download CV <small>PDF ↓</small></a>
+</div>
 <div class="stats"><div class="stat"><b>13</b><span>Projects &amp; cases</span></div><div class="stat"><b>7</b><span>Automated jobs passed</span></div><div class="stat"><b>3</b><span>Simulated cities</span></div></div>
 <div class="breakdown"><div class="bar">Network engineering<div class="track"><i style="--size:100%;--tone:#ffce50"></i></div><strong>7</strong></div><div class="bar">Network support<div class="track"><i style="--size:42.86%;--tone:#48acff"></i></div><strong>3</strong></div><div class="bar">Software development<div class="track"><i style="--size:42.86%;--tone:#a3d9ff"></i></div><strong>3</strong></div></div>
 <div class="row"><a href="#featured" class="action">View 4 demos</a><a href="https://github.com/KayX-ops/KayX-ops/blob/main/projects/network-engineering/Mzansi_Network_Lab_Results.pdf" class="report">Lab report (PDF)</a></div>
@@ -345,7 +380,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <span class="journey" id="journey">Pretoria · Johannesburg · Cape Town</span><div class="controls"><button id="pause" aria-label="Pause animation"></button><span>Drag globe · Select a city</span><button id="reset" aria-label="Reset globe" title="Reset globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button></div></div>
 </section>
 
-<section class="section" id="featured"><h2>Featured projects</h2><p class="sub">Choose a role to explore a project. Each demo opens in your browser. The GitHub links lead to the code, lab notes or test results.</p><div class="picks"><article><small>Network operations · Pretoria Branch Recovery</small><h3>The till was back online in 3.869 seconds.</h3><p>In a Linux lab, the router still answered pings while orders failed. The controller tested the backup link and switched traffic.</p><div><a href="#flagship">Replay the outage ↓</a><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery" aria-label="Pretoria Branch Recovery on GitHub">View on GitHub ↗</a></div></article><article><small>Network monitoring · Mzansi NOC</small><h3>The alert cleared 44 seconds after it opened.</h3><p>I paused a monitored device and brought it back online. The replay uses the opening and closing times from the Zabbix event log.</p><div><a href="#noc-replay">Replay the alert ↓</a><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc" aria-label="Mzansi NOC on GitHub">View on GitHub ↗</a></div></article><article><small>IT support · Mzansi Metro Connect</small><h3>A Cape Town user could download files again.</h3><p>The server name pointed to the wrong machine. I corrected the address and verified the download in Cisco Packet Tracer.</p><div><a href="#metro-case">Follow the fix ↓</a><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect" aria-label="Mzansi Metro Connect on GitHub">View on GitHub ↗</a></div></article><article><small>Application support · Mzansi CloudOps 365</small><h3>A missing return route stopped replies.</h3><p>In this browser simulation, remove a route and restore it to see exactly where traffic stops and when it recovers.</p><div><a href="https://kayx-ops.github.io/MzansiCloudOps365/#lab">Try the simulation ↗</a><a href="https://github.com/KayX-ops/MzansiCloudOps365" aria-label="Mzansi CloudOps 365 on GitHub">View on GitHub ↗</a></div></article></div></section><section class="section profile" id="about"><h2>About me</h2><div>I’m Michael, an ICT graduate from Sol Plaatje University in Kimberley. I build web applications and trace network faults from the user’s device to the server.<p class="sub">Diploma in ICT (Applications Development), NQF 6 · Studies completed in 2026. Currently preparing for the Cisco CCNA.</p><p class="sub">I’m open to junior network engineering, NOC, network support and software development roles.</p><a href="https://www.linkedin.com/in/kopano-michael-5a77912a9/">Connect on LinkedIn</a></div></section>
+<section class="section" id="featured"><h2>Featured projects</h2><p class="sub">Choose a role to explore a project. Each demo opens in your browser. The GitHub links lead to the code, lab notes or test results.</p><button class="mk-start" data-open="faultQuiz" aria-haspopup="dialog">Try 4 troubleshooting cases →</button><div class="picks"><article><small>Network operations · Pretoria Branch Recovery</small><h3>The till was back online in 3.869 seconds.</h3><p>In a Linux lab, the router still answered pings while orders failed. The controller tested the backup link and switched traffic.</p><div><a href="#flagship">Replay the outage ↓</a><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/branch-recovery" aria-label="Pretoria Branch Recovery on GitHub">View on GitHub ↗</a></div></article><article><small>Network monitoring · Mzansi NOC</small><h3>The alert cleared 44 seconds after it opened.</h3><p>I paused a monitored device and brought it back online. The replay uses the opening and closing times from the Zabbix event log.</p><div><a href="#noc-replay">Replay the alert ↓</a><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/network-engineering/03-noc" aria-label="Mzansi NOC on GitHub">View on GitHub ↗</a></div></article><article><small>IT support · Mzansi Metro Connect</small><h3>A Cape Town user could download files again.</h3><p>The server name pointed to the wrong machine. I corrected the address and verified the download in Cisco Packet Tracer.</p><div><a href="#metro-case">Follow the fix ↓</a><a href="https://github.com/KayX-ops/KayX-ops/tree/main/projects/mzansi-metro-connect" aria-label="Mzansi Metro Connect on GitHub">View on GitHub ↗</a></div></article><article><small>Application support · Mzansi CloudOps 365</small><h3>A missing return route stopped replies.</h3><p>In this browser simulation, remove a route and restore it to see exactly where traffic stops and when it recovers.</p><div><a href="https://kayx-ops.github.io/MzansiCloudOps365/#lab">Try the simulation ↗</a><a href="https://github.com/KayX-ops/MzansiCloudOps365" aria-label="Mzansi CloudOps 365 on GitHub">View on GitHub ↗</a></div></article></div></section><section class="section profile" id="about"><h2>About me</h2><div>I’m Michael, an ICT graduate from Sol Plaatje University in Kimberley. I build web applications and trace network faults from the user’s device to the server.<p class="sub">Diploma in ICT (Applications Development), NQF 6 · Studies completed in 2026. Currently preparing for the Cisco CCNA.</p><p class="sub">I’m open to junior network engineering, NOC, network support and software development roles.</p><a href="https://www.linkedin.com/in/kopano-michael-5a77912a9/">Connect on LinkedIn</a></div></section>
 <section class="section" id="skills"><h2>Technical skills</h2>
 <div class="skillset" id="groups"></div></section>
 <section class="section" id="projects"><h2>Projects &amp; investigations</h2><p class="sub">Open a project for the full walkthrough. The three network support exercises use Python models to check the proposed fixes.</p><div class="filters"></div><div class="work" aria-live="polite"></div></section>
@@ -934,7 +969,7 @@ reset();
   if(/\b(failover|outage|branch recovery|live demo)\b/.test(s))return {text:'Disconnect the primary WAN in the branch demo and watch the till switch to its backup connection.',link:'#flagship',label:'Try the branch demo ↓'};
   if(/\b(contact|hire|reach|linkedin|connect|email)\b/.test(s))return {text:'Want to connect with Michael about an opportunity or collaboration? LinkedIn is the best place to reach him.',link:linkedin,label:'Connect on LinkedIn ↗'};
   if(/\b(github|source|repository|repo|code)\b/.test(s))return {text:'You can explore the source code, project folders and supporting evidence in Michael’s GitHub profile.',link:github,label:'Open GitHub ↗'};
-  if(/\b(cv|resume|résumé)\b/.test(s))return {text:'This portfolio focuses on project demonstrations and technical evidence. For a professional profile or to contact Michael, use LinkedIn; the project source is on GitHub.',link:linkedin,label:'View LinkedIn ↗'};
+  if(/\b(cv|resume|résumé)\b/.test(s))return {text:'Here’s Michael’s one-page CV with his qualification, technical skills and project links.',link:'Michael_Kopano_Matthews_CV.pdf',label:'Open public CV (PDF) ↗'};
   if(/\b(network|networking|ccna|cisco|vlan|stp|ospf|routing|switching|packet tracer|wan|noc)\b/.test(s))return {text:'The networking work includes multi-site network design, VLAN and routing practice, WAN failover, monitoring and troubleshooting. The flagship branch-recovery demo lets you replay an outage and test the backup path.',link:'#flagship',label:'Explore the flagship network demo ↓'};
   if(s.includes("c#") || /\b(software|programming|developer|development|c#|csharp|react|javascript|api|asp\.net|web app)\b/.test(s))return {text:'Michael also builds software projects, including web applications and API-backed systems. Browse the project collection to see the development work alongside the network engineering cases.',link:'#projects',label:'Browse projects ↓'};
   if(/\b(skill|skills|technology|technologies|tech stack|tools|language)\b/.test(s))return {text:'The technical skills section groups the tools and technologies used across networking, software development and IT operations. You can jump straight there.',link:'#skills',label:'Explore technical skills ↓'};
@@ -1035,4 +1070,58 @@ reset();
 </script>
 
 
+<dialog class="mk-box" id="brief" aria-labelledby="brief-title">
+<form method="dialog"><button aria-label="Close overview" autofocus>×</button></form>
+<small>RECRUITER OVERVIEW · PRETORIA</small>
+<h2 id="brief-title">Michael Kopano Matthews</h2>
+<p>ICT graduate based in Pretoria. Open to junior network engineering, NOC, IT support and software development roles.</p>
+<p><strong>Diploma in ICT (Applications Development)</strong><br>Sol Plaatje University · NQF 6 · Completed 2026</p>
+<p>Currently preparing for the CCNA. I use Packet Tracer and Zabbix to investigate network faults, and C#, React and SQL Server to build web applications.</p>
+<div class="mk-cases">
+<a href="#metro-case"><strong>Network support ↗</strong> Fixed a DNS record and verified the file download in Packet Tracer.</a>
+<a href="#noc-replay"><strong>Monitoring ↗</strong> Replayed a Zabbix lab alert that cleared in 44 seconds.</a>
+<a href="https://github.com/KayX-ops/MzansiCloudOps365" target="_blank" rel="noopener"><strong>Software ↗</strong> Tested sign-in across three simulated organisations in CloudOps 365.</a>
+</div>
+<div class="mk-tools"><a href="Michael_Kopano_Matthews_CV.pdf" download>Download CV <small>PDF ↓</small></a><a href="https://www.linkedin.com/in/kopano-michael-5a77912a9/" target="_blank" rel="noopener">Contact on LinkedIn ↗</a></div>
+</dialog>
+<dialog class="mk-box" id="faultQuiz" aria-labelledby="fault-title">
+<form method="dialog"><button aria-label="Close challenge" autofocus>×</button></form>
+<small id="fault-count"></small><h2 id="fault-title"></h2>
+<p id="fault-story"></p><div class="mk-cases" id="fault-options"></div>
+<p role="status" id="fault-result"></p>
+<button type="button" class="action" id="fault-next" hidden>Next case →</button>
+</dialog>
+<script>
+(()=>{
+ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.open).showModal()));
+ document.querySelectorAll('.mk-box').forEach(d=>{
+  d.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))d.close()});
+ });
+ const cases=[
+ ['The file server disappeared','A laptop can download files from 10.10.1.20. The same download fails using files.test. A DNS lookup returns 10.10.1.12. Which change would you make?',['Change the default gateway','Point files.test to 10.10.1.20','Restart the FTP service'],1,'The successful transfer by IP confirms the path and service work. Correct the DNS record, refresh the client cache and repeat the download by name.'],
+ ['One desk is offline','A Finance PC stopped reaching its gateway after a desk move. Finance uses VLAN 20. The new switch port is up in access VLAN 10. Other Finance PCs work.',['Move the access port to VLAN 20','Turn the desk port into a trunk','Change the DNS server'],0,'The switch placed the PC on the wrong LAN. Set the access VLAN to 20, verify port membership and ping the Finance gateway.'],
+ ['Local traffic works','A client at 192.168.5.10/24 reaches its local printer. Its gateway is set to 192.168.5.254, but the only router on this LAN is 192.168.5.1. Remote IPs fail.',['Replace the printer cable','Set a public DNS resolver','Use 192.168.5.1 as the gateway'],2,'Local devices communicate directly. Set the gateway to the router address, then test the gateway and a remote IP.'],
+ ['No OSPF neighbour','Two routers can ping each other on a shared link. The design calls for area 0. Their OSPF timers match, but one interface is in area 1. Which fix fits?',['Match the local process IDs','Move the area 1 interface to area 0','Change the interface cost'],1,'The link needs a common area. Correct the interface area, check for a FULL adjacency on this two-router link and verify the learned routes.']
+ ];
+ const el=id=>document.getElementById('fault-'+id);
+ let i=0,score=0,done=false;
+ function render(){
+  const [title,story,options,correct,why]=cases[i];
+  done=false;el('count').textContent='FAULT LAB · '+(i+1)+' / '+cases.length;
+  el('title').textContent=title;el('story').textContent=story;el('result').textContent='';el('next').hidden=true;
+  el('options').replaceChildren(...options.map((option,n)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=option;
+   b.onclick=()=>{
+    if(done)return;done=true;
+    if(n===correct)score++;
+    [...el('options').children].forEach((btn,k)=>{btn.disabled=true;if(k===correct)btn.textContent='✓ '+options[k]});
+    el('result').textContent=(n===correct?'Correct. ':'The fix is to '+options[correct].toLowerCase()+'. ')+why;
+    el('next').hidden=false;el('next').textContent=i===cases.length-1?'Score '+score+'/4 · Play again ↻':'Next case →';el('next').focus();
+   };return b;
+  }));
+ }
+ el('next').onclick=()=>{i=(i+1)%cases.length;if(!i)score=0;render();el('options').firstChild.focus()};
+ render();
+})();
+</script>
 </body></html>
