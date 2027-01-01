@@ -189,15 +189,15 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 /* KopiBot · compact portfolio guide */
 #kopibot{--kb-blue:#66bcff;--kb-gold:#ffce50;--kb-ink:#061123;--kb-panel:#0a1b34;--kb-line:#294667;position:fixed;right:clamp(14px,2.5vw,28px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:10000;font-family:inherit;color:#edf5ff}
 #kopibot *{box-sizing:border-box}
-#kopibot .kb-launcher{display:flex;align-items:center;gap:10px;border:1px solid #5b82ad;border-radius:999px;background:linear-gradient(135deg,#102b4b,#08182e);color:#f5f8ff;padding:7px 16px 7px 8px;box-shadow:0 10px 34px #0008;cursor:pointer;position:relative}
+#kopibot .kb-launcher{display:flex;align-items:center;gap:10px;border:1px solid #5b82ad;border-radius:999px;background:linear-gradient(120deg,#ffe295,#ffca43);border-color:#ffe39a;color:#07172e;font:inherit;padding:7px 16px 7px 8px;box-shadow:0 10px 34px #0008;cursor:pointer;position:relative}
 #kopibot .kb-launcher:hover{border-color:var(--kb-gold);box-shadow:0 12px 38px #000a,0 0 22px #66bcff20}
 #kopibot .kb-face{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1b4770,#102746);border:1px solid #6abaff;box-shadow:inset 0 0 14px #66bcff22;position:relative}
 #kopibot .kb-face svg{width:31px;height:31px;overflow:visible}
 #kopibot .kb-eyes{transform-origin:center;animation:kbBlink 5.2s infinite}
 #kopibot .kb-label{font-size:13px;font-weight:750;letter-spacing:.01em}
-#kopibot .kb-online{width:7px;height:7px;border-radius:50%;background:#8de4bd;box-shadow:0 0 9px #8de4bd;position:absolute;right:5px;top:5px}
-#kopibot .kb-hint{position:absolute;right:4px;bottom:calc(100% + 10px);white-space:nowrap;border:1px solid #355477;background:#0b1d35;border-radius:9px;padding:8px 11px;color:#dcecff;font-size:12px;box-shadow:0 8px 24px #0006;pointer-events:none}
-#kopibot .kb-hint:after{content:"";position:absolute;right:19px;top:100%;border:6px solid transparent;border-top-color:#355477}
+
+
+
 #kopibot .kb-panel{position:absolute;right:0;bottom:calc(100% + 13px);width:min(370px,calc(100vw - 28px));max-height:min(590px,calc(100dvh - 112px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #385b80;border-radius:17px;background:linear-gradient(160deg,#102744,#07152a 70%);box-shadow:0 22px 70px #000b,0 0 32px #4eacff15;transform-origin:bottom right;animation:kbPop .22s ease-out}
 #kopibot .kb-panel[hidden]{display:none!important}
 #kopibot .kb-head{display:flex;align-items:center;gap:11px;padding:15px 15px 13px;border-bottom:1px solid #294667;background:linear-gradient(105deg,#15375a,#0b1d35)}
@@ -227,7 +227,31 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
 #kopibot button:hover{scale:none}
 @keyframes kbBlink{0%,45%,48%,100%{transform:scaleY(1)}46.5%,47%{transform:scaleY(.12)}}
 @keyframes kbPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:520px){#kopibot{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}#kopibot .kb-panel{right:-2px;width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 100px)}#kopibot .kb-hint{font-size:11px}}
+@media(max-width:520px){#kopibot{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}#kopibot .kb-panel{right:-2px;width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 100px)}}
+#kopibot .kb-launcher{box-shadow:0 0 0 3px #091a30,0 6px 28px #0009}
+#kopibot .kb-launcher .kb-face{border-radius:50%;border-color:#09213a}
+#kopibot .kb-label{font-size:14px}
+#kopibot .kb-launcher[aria-expanded=true] .kb-label{font-size:0}
+#kopibot .kb-launcher[aria-expanded=true] .kb-label:after{content:"Close chat";font-size:14px}
+#kopibot .kb-feed{flex:1 1 auto}
+#kopibot .kb-message{flex:none}
+#kopibot .kb-quick button{min-height:34px;font-size:12px}
+#kopibot .kb-form input{font-size:16px}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:520px){
+ #kopibot .kb-launcher{padding:5px 13px 5px 5px;gap:7px}
+ #kopibot .kb-launcher .kb-face{width:36px;height:36px}
+ #kopibot .kb-panel{right:0;max-height:calc(100dvh - 88px - env(safe-area-inset-bottom))}
+}
+@media(max-height:550px){
+ #kopibot .kb-panel{bottom:0;max-height:calc(100dvh - 32px - env(safe-area-inset-bottom));z-index:1}
+ #kopibot .kb-panel:not([hidden])~.kb-launcher{visibility:hidden}
+ #kopibot .kb-head{padding:6px 12px}
+ #kopibot .kb-note{display:none}
+ #kopibot .kb-quick{flex-wrap:nowrap;overflow:auto;flex:none;padding:0 10px 6px}
+ #kopibot .kb-feed{min-height:0}
+ #kopibot .kb-form{padding:6px 10px}
+}
 @media(prefers-reduced-motion:reduce){#kopibot .kb-eyes{animation:none}#kopibot .kb-panel{animation:none}}
 </style></head>
 <body id="overview"><div class="sky"></div><canvas id="network-sky" aria-hidden="true"></canvas>
@@ -297,7 +321,7 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
       <button class="kb-close" id="kbClose" type="button" aria-label="Close KopiBot">×</button>
     </div>
     <div class="kb-feed" id="kbFeed" role="log" aria-live="polite" aria-relevant="additions">
-      <div class="kb-message bot"><span class="kb-by">KopiBot</span><p>Hey there! 👋 Welcome to Michael's portfolio. I can help you find the projects, explore the networking demos, or get a quick overview of his skills. What would you like to see?</p></div>
+      <div class="kb-message bot"><span class="kb-by">KopiBot</span><p>Hi! I’m KopiBot. Want to try a live demo, explore Michael’s skills or get in touch?</p></div>
     </div>
     <div class="kb-quick" aria-label="Suggested questions">
       <button type="button" data-kb-question="Show me the featured projects">Projects</button>
@@ -310,13 +334,13 @@ section+section,footer{border-top:1px solid var(--edge)}.section{padding:50px 0}
       <input id="kbInput" type="text" maxlength="180" autocomplete="off" placeholder="Ask about the portfolio…" aria-label="Ask KopiBot about the portfolio">
       <button type="submit">Send ↗</button>
     </form>
-    <p class="kb-note">I'm a lightweight portfolio guide. My answers are based on the work shown on this site.</p>
+    <p class="kb-note">Answers are based on this portfolio.</p>
   </section>
   <button class="kb-launcher" id="kbToggle" type="button" aria-expanded="false" aria-controls="kbPanel" aria-label="Open KopiBot portfolio guide">
-    <span class="kb-face" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5V2m-3 0h6" stroke="#ffce50" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="2" r="2" fill="#ffce50"/><rect x="5" y="9" width="30" height="25" rx="9" fill="#d9efff" stroke="#66bcff" stroke-width="1.5"/><path d="M5 17H2m36 0h-3" stroke="#ffce50" stroke-width="2" stroke-linecap="round"/><g class="kb-eyes" fill="#102b49"><ellipse cx="14" cy="20" rx="2.4" ry="3.2"/><ellipse cx="26" cy="20" rx="2.4" ry="3.2"/></g><path d="M15 27q5 4 10 0" stroke="#102b49" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="26" r="1.5" fill="#ffce50"/><circle cx="31.5" cy="26" r="1.5" fill="#ffce50"/></svg><i class="kb-online"></i></span>
+    <span class="kb-face" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5V2m-3 0h6" stroke="#ffce50" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="2" r="2" fill="#ffce50"/><rect x="5" y="9" width="30" height="25" rx="9" fill="#d9efff" stroke="#66bcff" stroke-width="1.5"/><path d="M5 17H2m36 0h-3" stroke="#ffce50" stroke-width="2" stroke-linecap="round"/><g class="kb-eyes" fill="#102b49"><ellipse cx="14" cy="20" rx="2.4" ry="3.2"/><ellipse cx="26" cy="20" rx="2.4" ry="3.2"/></g><path d="M15 27q5 4 10 0" stroke="#102b49" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="26" r="1.5" fill="#ffce50"/><circle cx="31.5" cy="26" r="1.5" fill="#ffce50"/></svg></span>
     <span class="kb-label">Ask KopiBot</span>
   </button>
-  <span class="kb-hint" id="kbHint">Need a hand exploring?</span>
+
 </div>
 
 <script>
@@ -815,11 +839,11 @@ reset();
 (()=> {
  const root=document.getElementById('kopibot');
  if(!root)return;
- const panel=root.querySelector('#kbPanel'),toggle=root.querySelector('#kbToggle'),close=root.querySelector('#kbClose'),feed=root.querySelector('#kbFeed'),form=root.querySelector('#kbForm'),input=root.querySelector('#kbInput'),hint=root.querySelector('#kbHint');
+ const panel=root.querySelector('#kbPanel'),toggle=root.querySelector('#kbToggle'),close=root.querySelector('#kbClose'),feed=root.querySelector('#kbFeed'),form=root.querySelector('#kbForm'),input=root.querySelector('#kbInput');
  const linkedin='https://www.linkedin.com/in/kopano-michael-5a77912a9/';
  const github='https://github.com/KayX-ops';
- function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close KopiBot portfolio guide');hint.hidden=true;input.focus();}
- function shut(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open KopiBot portfolio guide');toggle.focus();}
+ function open(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close KopiBot portfolio guide');if(matchMedia('(pointer:coarse)').matches)close.focus({preventScroll:true});else input.focus({preventScroll:true});}
+ function shut(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open KopiBot portfolio guide');toggle.focus({preventScroll:true});}
  function message(text,who,link,label){
   const item=document.createElement('div');item.className='kb-message '+who;
   const by=document.createElement('span');by.className='kb-by';by.textContent=who==='bot'?'KopiBot':'You';item.appendChild(by);
@@ -829,14 +853,16 @@ reset();
  }
  function answer(q){
   const s=q.toLowerCase();
+  if(/\b(mzansi metro connect|metro connect)\b/.test(s))return {text:'Explore the simulated network linking Pretoria, Johannesburg and Cape Town in Mzansi Metro Connect.',link:'#featured',label:'Find the case study ↓'};
+  if(/\b(failover|outage|branch recovery|live demo)\b/.test(s))return {text:'Disconnect the primary WAN in the branch demo and watch the till switch to its backup connection.',link:'#flagship',label:'Try the branch demo ↓'};
   if(/\b(contact|hire|reach|linkedin|connect|email)\b/.test(s))return {text:'Want to connect with Michael about an opportunity or collaboration? LinkedIn is the best place to reach him.',link:linkedin,label:'Connect on LinkedIn ↗'};
   if(/\b(github|source|repository|repo|code)\b/.test(s))return {text:'You can explore the source code, project folders and supporting evidence in Michael’s GitHub profile.',link:github,label:'Open GitHub ↗'};
   if(/\b(cv|resume|résumé)\b/.test(s))return {text:'This portfolio focuses on project demonstrations and technical evidence. For a professional profile or to contact Michael, use LinkedIn; the project source is on GitHub.',link:linkedin,label:'View LinkedIn ↗'};
   if(/\b(network|networking|ccna|cisco|vlan|stp|ospf|routing|switching|packet tracer|wan|noc)\b/.test(s))return {text:'The networking work includes multi-site network design, VLAN and routing practice, WAN failover, monitoring and troubleshooting. The flagship branch-recovery demo lets you replay an outage and test the backup path.',link:'#flagship',label:'Explore the flagship network demo ↓'};
-  if(/\b(software|programming|developer|development|c#|csharp|react|javascript|api|asp\.net|web app)\b/.test(s))return {text:'Michael also builds software projects, including web applications and API-backed systems. Browse the project collection to see the development work alongside the network engineering cases.',link:'#projects',label:'Browse projects ↓'};
+  if(s.includes("c#") || /\b(software|programming|developer|development|c#|csharp|react|javascript|api|asp\.net|web app)\b/.test(s))return {text:'Michael also builds software projects, including web applications and API-backed systems. Browse the project collection to see the development work alongside the network engineering cases.',link:'#projects',label:'Browse projects ↓'};
   if(/\b(skill|skills|technology|technologies|tech stack|tools|language)\b/.test(s))return {text:'The technical skills section groups the tools and technologies used across networking, software development and IT operations. You can jump straight there.',link:'#skills',label:'Explore technical skills ↓'};
   if(/\b(about|who|background|education|degree|study|michael)\b/.test(s))return {text:'Michael Kopano Matthews is an ICT Applications Development graduate based in Pretoria, South Africa, showcasing work across network engineering and software development. His background and journey are in the About section.',link:'#about',label:'Read about Michael ↓'};
-  if(/\b(project|portfolio|demo|work|build|built|show me)\b/.test(s))return {text:'A good place to start is the featured work: branch recovery, network monitoring and the Mzansi Metro Connect troubleshooting case. You can open the demos and inspect the supporting project evidence.',link:'#featured',label:'See featured projects ↓'};
+  if(/\b(projects?|portfolio|demos?|work|build|built|show me)\b/.test(s))return {text:'A good place to start is the featured work: branch recovery, network monitoring and the Mzansi Metro Connect troubleshooting case. You can open the demos and inspect the supporting project evidence.',link:'#featured',label:'See featured projects ↓'};
   return {text:'I can help you explore the featured projects, networking labs, software work, technical skills, Michael’s background or contact details. Try one of the quick topics below, or ask me in a different way.'};
  }
  function ask(q){
@@ -850,9 +876,10 @@ reset();
  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
  root.querySelectorAll('[data-kb-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.kbQuestion)));
  panel.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)shut();});
+ document.addEventListener('click',e=>{if(!panel.hidden&&!root.contains(e.target))shut();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)shut();});
 })();
 </script>
 
-<!-- GitHub Pages deployment retry: KopiBot is included above. -->
+
 </body></html>
